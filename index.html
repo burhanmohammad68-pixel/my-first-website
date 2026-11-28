@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Quill &amp; Shelf Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="shell" data-page="dashboard">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quill &amp; Shelf</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Dashboard</a>
+        <a href="books.html">Books</a>
+        <a href="members.html">Members</a>
+        <a href="issue.html">Issue &amp; Return</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="wrap">
+      <div>
+        <h1>Welcome to the Library</h1>
+        <p>Today's collection, loans and returns at a glance.</p>
+      </div>
+      <a class="btn primary" href="issue.html">Issue a book</a>
+    </div>
+  </section>
+
+  <main class="wrap">
+      <section class="box stats" aria-label="Library totals">
+        <div><b id="s-titles">0</b><span>Titles</span></div>
+        <div><b id="s-copies">0</b><span>Copies</span></div>
+        <div><b id="s-members">0</b><span>Members</span></div>
+        <div><b id="s-loans">0</b><span>On loan</span></div>
+        <div class="alert"><b id="s-late">0</b><span>Overdue</span></div>
+      </section>
+      <div class="dash">
+        <div class="stack">
+          <section class="box"><h2>Collection by category</h2><div class="bars" id="bars"></div></section>
+        </div>
+        <div class="stack">
+          <section class="box"><h2>Overdue books</h2><ul class="list" id="late-list"></ul></section>
+          <section class="box"><h2>Latest loans</h2><ul class="list" id="recent-list"></ul></section>
+        </div>
+      </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Quill &amp; Shelf Library Management</span>
+      <button type="button" class="link" id="reset">Reset sample data</button>
+    </div>
+  </footer>
+
+  <dialog id="confirm">
+    <h2>Please confirm</h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="confirm-yes">Confirm</button>
+      <button type="button" class="btn" id="confirm-no">Cancel</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

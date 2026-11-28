@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books | Quill &amp; Shelf Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="shell" data-page="books">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quill &amp; Shelf</a>
+      <nav aria-label="Main">
+        <a href="index.html">Dashboard</a>
+        <a href="books.html" aria-current="page">Books</a>
+        <a href="members.html">Members</a>
+        <a href="issue.html">Issue &amp; Return</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="wrap">
+      <div>
+        <h1>Book Catalogue</h1>
+        <p>Search, add and update the books in the library.</p>
+      </div>
+      <button type="button" class="btn primary" id="add">Add book</button>
+    </div>
+  </section>
+
+  <main class="wrap">
+      <div class="box toolbar">
+        <input type="search" id="search" placeholder="Search title, author or call number" aria-label="Search books">
+        <div class="chips" id="chips" aria-label="Filter by category"></div>
+      </div>
+      <div class="book-grid" id="rows"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Quill &amp; Shelf Library Management</span>
+      <button type="button" class="link" id="reset">Reset sample data</button>
+    </div>
+  </footer>
+
+  <dialog id="editor">
+    <form id="editor-form" novalidate>
+      <h2 id="editor-title">Add</h2>
+      <div class="form-grid">
+        <label class="wide">Title<input id="f-title" name="title" ></label>
+        <label class="wide">Author<input id="f-author" name="author" ></label>
+        <label>Category<input id="f-category" name="category" placeholder="Fiction"></label>
+        <label>Call number<input id="f-call" name="call" placeholder="823.7"></label>
+        <label>Copies<input id="f-copies" name="copies" type="number" min="1" step="1"></label>
+      </div>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn primary">Save</button>
+        <button type="button" class="btn" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm">
+    <h2>Please confirm</h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="confirm-yes">Confirm</button>
+      <button type="button" class="btn" id="confirm-no">Cancel</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

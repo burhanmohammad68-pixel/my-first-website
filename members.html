@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Members | Quill &amp; Shelf Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="shell" data-page="members">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Quill &amp; Shelf</a>
+      <nav aria-label="Main">
+        <a href="index.html">Dashboard</a>
+        <a href="books.html">Books</a>
+        <a href="members.html" aria-current="page">Members</a>
+        <a href="issue.html">Issue &amp; Return</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="wrap">
+      <div>
+        <h1>Library Members</h1>
+        <p>Register members and check how many books they hold.</p>
+      </div>
+      <button type="button" class="btn primary" id="add">Add member</button>
+    </div>
+  </section>
+
+  <main class="wrap">
+      <div class="box toolbar">
+        <input type="search" id="search" placeholder="Search name, email or card number" aria-label="Search members">
+        <select id="filter" aria-label="Filter by status">
+          <option value="">All members</option>
+          <option value="true">Active</option>
+          <option value="false">Inactive</option>
+        </select>
+      </div>
+      <div class="member-grid" id="rows"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Quill &amp; Shelf Library Management</span>
+      <button type="button" class="link" id="reset">Reset sample data</button>
+    </div>
+  </footer>
+
+  <dialog id="editor">
+    <form id="editor-form" novalidate>
+      <h2 id="editor-title">Add</h2>
+      <div class="form-grid">
+        <label class="wide">Full name<input id="f-name" name="name" ></label>
+        <label class="wide">Email<input id="f-email" name="email" type="email"></label>
+        <label>Type<select id="f-type" name="type"><option>Student</option><option>Faculty</option></select></label>
+        <label>Status<select id="f-active" name="active"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+      </div>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn primary">Save</button>
+        <button type="button" class="btn" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm">
+    <h2>Please confirm</h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="confirm-yes">Confirm</button>
+      <button type="button" class="btn" id="confirm-no">Cancel</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
